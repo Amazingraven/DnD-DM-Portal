@@ -1,0 +1,409 @@
+{
+  "name": "The Circle of Thunder",
+  "theme": "frost",
+  "blocks": [
+    {
+      "id": "c1",
+      "type": "header",
+      "data": {
+        "kicker": "DRAGON OF ICESPIRE PEAK",
+        "title": "The Circle of Thunder",
+        "mood": "The storm has heard them."
+      },
+      "pinned": true
+    },
+    {
+      "id": "c2",
+      "type": "image",
+      "data": {
+        "imageData": "",
+        "caption": "In the Eye of the Storm"
+      }
+    },
+    {
+      "id": "c3",
+      "type": "narrative",
+      "data": {
+        "heading": "In the Eye of the Storm",
+        "text": "Skoven åbner sig, og en nøgen bakke rejser sig over det mørke landskab.\n\nPå toppen står sorte sten som knækkede tænder under en roterende storm.\n\nSmå skikkelser bevæger sig mellem flammer og blåhvide lynglimt.\n\nHeart of Thunder svarer med et tungt slag fra Zaptors bryst.\n\nNogen kalder på stormen, og stormen har hørt dem.",
+        "skills": [
+          {
+            "name": "PERCEPTION",
+            "desc": "Tæl skikkelserne mellem flammerne"
+          },
+          {
+            "name": "SURVIVAL",
+            "desc": "Find den dækkede vej op ad bakken"
+          },
+          {
+            "name": "ARCANA",
+            "desc": "Mærk, hvad stormen svarer på"
+          },
+          {
+            "name": "RELIGION",
+            "desc": "Genkend Talos' tegn i stenene"
+          }
+        ],
+        "dmNotes": "OVERBLIK\nForløb: 1) Fase 1 — Ritualet (kapløb mod uret) → 2) Zaptors Valg → 3) Rådskampen (Gruklash, Vor'Dak, Gurktusk). Fase 1 og Rådskampen kører uanset Zaptors valg; valget ændrer kun, hvordan de føles.\nGrundregel: Ritualet kulminerer altid, mens heltene er her — de kan hverken komme for sent eller for tidligt.\n§0-filter: Cirklens lokation er kun Zaptors viden. Lad ikke teksten forklare, hvordan stedet blev fundet.\n\nTJEK FØR START\n• Er Brandon/Falcon med? Heart of Thunder reagerer synligt her — så afsløres løgnen om, at den er destrueret (§28 pkt. 9).\n• Er Elyra, Tolbin og Garaele med? De kan hjælpe med fangerne.\n\nSTATBLOCKS: Alle fem er UDKAST med tal, jeg har kalibreret. Erstat dem med dine egne (Gruklash, Vor'Dak, skjold-orker) via 'Hent fra statblock-bibliotek' i blokken.\n\nBALANCE (grov, partyprofil fra august, 6 × level 5): party sustained ≈ 125/runde, nova op mod 200+. Fase 1 ≈ 380 HP fjender, Rådskamp ≈ 450 HP. Rådskampens forventede output ≈ 70/runde mod partyets ≈ 235 samlede HP — Zaptor (AC 12, 33 HP) og Fizzle (AC 11, 32 HP) er de svage led. Føles det for hårdt: fjern Chain Lightning eller sænk bosserne ~20 HP hver.\n\nCHECKS (forslag)\nPerception DC 12: Der er flere bure langs stenene end vagter.\nArcana DC 14: Stormen følger Zaptors puls — Heart er ikke en tilskuer.\nSurvival DC 12: Den sikreste vej op går i læ bag de store sten."
+      }
+    },
+    {
+      "id": "c4",
+      "type": "divider",
+      "data": {
+        "icon": "⚡",
+        "transition": "fade"
+      }
+    },
+    {
+      "id": "c5",
+      "type": "image",
+      "data": {
+        "imageData": "",
+        "caption": "The Ritual Culminates"
+      }
+    },
+    {
+      "id": "c6",
+      "type": "narrative",
+      "data": {
+        "heading": "The Ritual Culminates",
+        "text": "Vinden rammer jer som en mur, da I træder ind mellem stenene.\n\nEn mægtig orkshaman løfter sin knoglestav og sender lyn mod himlen.\n\nRundt om alteret leder mindre shamaner deres kraft ind i ritualet.\n\nBevæbnede orker bevogter kredsen og de indespærrede fanger.\n\nRitualet fortsætter, og I har kun få øjeblikke til at bryde det.",
+        "skills": [
+          {
+            "name": "PERCEPTION",
+            "desc": "Hvem vogter hvad? Hvor står burene?"
+          },
+          {
+            "name": "ARCANA",
+            "desc": "Hvad forbinder de fire shamaner med den i midten?"
+          },
+          {
+            "name": "ACROBATICS",
+            "desc": "Undvig lynene"
+          },
+          {
+            "name": "ATHLETICS",
+            "desc": "Bryd gennem orkernes skjoldmur"
+          }
+        ],
+        "dmNotes": "FASE 1 — RITUALET (kapløb mod uret)\n\nOPSTILLING: Fire shamaner i den indre cirkel kanaliserer ind i Vor'Dak i centrum ved alteret. 4 skjold-orker vogter kredsen fra start; fangerne sidder i bure langs stenene.\n\nRITUAL-URET (forslag): 4 pulser. +1 pulse ved slutningen af hver runde. Hver dræbt shaman = −1 pulse (min. 0). Når uret når 4, tvinger Heart Zaptors Valg.\n\nLYN FRA HIMLEN: Ved rundens slutning slås d4. På 4 rammer et lyn en tilfældig helt: DEX save 15, ellers 1d8 lyn-skade.\n\nFORSTÆRKNINGER (forslag): +2 skjold-orker pr. runde fra runde 2, op til 8 i alt — de kommer løbende ind mellem stenene.\n\nSHAMANERNE: Kanaliserer som default (bruger deres action på ritualet). Er en fjende inden for 10 ft., eller har shamanen taget skade, angriber den i stedet. Orkerne er skærmen — heltene skal igennem eller udenom.\n\nVOR'DAK I FASE 1: Kan ikke reduceres under 1 HP, så længe mindst én af de fire indre shamaner lever (Stormbound Immortality). Han kanaliserer og er ikke aktiv i kamp før Rådskampen.\n\nFANGERNE: Bure med DC 13 (Thieves' Tools eller Athletics), én action pr. bur. Befriede fanger flygter mod skovbrynet. Ved valg 1 sprænges burene automatisk.\n\nSLUT PÅ FASE 1: Når Zaptor når alteret/Vor'Dak, ELLER når uret rammer 4 — det der sker først — kommer Zaptors Valg. Er alle fire shamaner dræbt før det, er ritualet brudt, og valget tilbydes alligevel: Heart reagerer på, at Talos nægter at tabe."
+      }
+    },
+    {
+      "id": "c7",
+      "type": "divider",
+      "data": {
+        "icon": "⚡",
+        "transition": "fade"
+      }
+    },
+    {
+      "id": "c8",
+      "type": "statblock",
+      "data": {
+        "title": "Talos Shaman × 4 (udkast)",
+        "hp": "40",
+        "ac": "13",
+        "speed": "30 ft.",
+        "cr": "3",
+        "str": 10,
+        "dex": 12,
+        "con": 14,
+        "int": 12,
+        "wis": 16,
+        "cha": 14,
+        "traits": "Resistance: lightning, thunder.\nRitual Channel: Kanaliserer som default (bruger sin action på ritualet). Er en fjende inden for 10 ft., eller har shamanen taget skade, angriber den i stedet.\nDeath Surge: Når shamanen dør, tager creatures inden for 10 ft. 2d6 lightning (DEX save 13: halv).",
+        "attacks": "Storm Lash: Ranged spell attack +5, 60 ft. 2d8 lightning.\nThunderclap — 1/encounter: Creatures inden for 10 ft., CON save 13. Failure: 2d8 thunder og skubbet 10 ft. Success: halv skade, intet skub."
+      }
+    },
+    {
+      "id": "c9",
+      "type": "divider",
+      "data": {
+        "icon": "⚡",
+        "transition": "fade"
+      }
+    },
+    {
+      "id": "c10",
+      "type": "hptracker",
+      "data": {
+        "combatants": [
+          {
+            "name": "Shaman #1",
+            "max": 40,
+            "cur": 40
+          },
+          {
+            "name": "Shaman #2",
+            "max": 40,
+            "cur": 40
+          },
+          {
+            "name": "Shaman #3",
+            "max": 40,
+            "cur": 40
+          },
+          {
+            "name": "Shaman #4",
+            "max": 40,
+            "cur": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "c11",
+      "type": "divider",
+      "data": {
+        "icon": "⚡",
+        "transition": "fade"
+      }
+    },
+    {
+      "id": "c12",
+      "type": "statblock",
+      "data": {
+        "title": "Thunderhead Shieldbearer × 8 (udkast)",
+        "hp": "28",
+        "ac": "15",
+        "speed": "30 ft.",
+        "cr": "1",
+        "str": 16,
+        "dex": 12,
+        "con": 16,
+        "int": 7,
+        "wis": 11,
+        "cha": 10,
+        "traits": "Aggressive: Bonus action: bevæg dig op til din speed mod en fjende, du kan se.\nShield Wall: +2 AC mod ranged attacks, så længe den står inden for 5 ft. af en anden Shieldbearer.",
+        "attacks": "Battleaxe: +5 to hit, 5 ft. 1d8+3 slashing.\nJavelin: +5 to hit, 30/120 ft. 1d6+3 piercing."
+      }
+    },
+    {
+      "id": "c13",
+      "type": "divider",
+      "data": {
+        "icon": "⚡",
+        "transition": "fade"
+      }
+    },
+    {
+      "id": "c14",
+      "type": "hptracker",
+      "data": {
+        "combatants": [
+          {
+            "name": "Orc #1",
+            "max": 28,
+            "cur": 28
+          },
+          {
+            "name": "Orc #2",
+            "max": 28,
+            "cur": 28
+          },
+          {
+            "name": "Orc #3",
+            "max": 28,
+            "cur": 28
+          },
+          {
+            "name": "Orc #4",
+            "max": 28,
+            "cur": 28
+          },
+          {
+            "name": "Orc #5",
+            "max": 28,
+            "cur": 28
+          },
+          {
+            "name": "Orc #6",
+            "max": 28,
+            "cur": 28
+          },
+          {
+            "name": "Orc #7",
+            "max": 28,
+            "cur": 28
+          },
+          {
+            "name": "Orc #8",
+            "max": 28,
+            "cur": 28
+          }
+        ]
+      }
+    },
+    {
+      "id": "c15",
+      "type": "divider",
+      "data": {
+        "icon": "⚡",
+        "transition": "fade"
+      }
+    },
+    {
+      "id": "c16",
+      "type": "narrative",
+      "data": {
+        "heading": "The Heart Answers",
+        "text": "Stormen vender sig mod Zaptor.\n\nHeart of Thunder brænder i hans bryst, og noget meget gammelt lytter efter hans svar.",
+        "skills": [],
+        "dmNotes": "ZAPTORS VALG — præsentér de tre veje for Zaptors spiller; gerne som hans eget øjeblik. Der er ingen rigtig løsning. Rådskampen starter uanset valg.\n\n1) ØDELÆG HEART OF THUNDER — det gode valg\nSjælene i Heart frigives som blåhvidt lys. Burenes låse sprænger, fangerne er fri som default. Talos-compulsion ophører. Alle shamaner: CON save 14, ellers stunned til slutningen af næste runde, og uret −2. Zaptor mister Heart-bonussen (+2 lyn/torden) — og dens bånd til Talos. Fase 1 bliver væsentligt lettere.\n\n2) KANALISÉR HEART OP I STORMEN — Talos' vej\nSjælene frigives til Talos, og ritualet kulminerer med udvidet kraft. Shamanerne får 10 temp HP hver (forslag). Lyn fra himlen kører fase 2-reglen (d4: 3-4) fra nu. Skoven brænder — konsekvensen for Neverwinter Woods fortæller du bagefter. Burene står stadig, og fangerne er i fare (valgfrit: de kan befries i kaosset).\n\n3) ZAPTOR BLIVER TALOS' YPPERSTEPRÆST — prisen\nHeart sænker sig ind i Zaptors bryst; han beholder sine Heart-bonusser.\nKOST: alle fanger og alle fire shamaner dør; energien summoner Gruklash og Gurktusk i cirklens midte.\nGEVINST (forslag): Zaptors lyn- og tordenskade ignorerer bosserne modstand i Rådskampen. Talos' ypperstepræst er ikke til at stå imod med de samme kræfter.\nNår Zaptor når Vor'Dak, forstår orken ikke, hvordan Zaptors bånd til Talos kan være stærkere end hans eget — et lore-moment. Talos taler til Zaptor: 'Bevis, hvem min rigtige champion er.'\n\nUANSET VALG: Rådskampen starter ved næste billede."
+      }
+    },
+    {
+      "id": "c17",
+      "type": "divider",
+      "data": {
+        "icon": "⚡",
+        "transition": "fade"
+      }
+    },
+    {
+      "id": "c18",
+      "type": "image",
+      "data": {
+        "imageData": "",
+        "caption": "Council of Storms"
+      }
+    },
+    {
+      "id": "c19",
+      "type": "narrative",
+      "data": {
+        "heading": "Council of Storms",
+        "text": "Himlen flækker i tre, og tordenen slår jer næsten til jorden.\n\nVor'Dak Stormvoice rejser sig på alteret, mens Gurktusk bryder frem mellem stenene.\n\nGruklash løfter sin stormhammer, og et tomt hul gaber i rustningen over hans bryst.",
+        "skills": [
+          {
+            "name": "ARCANA",
+            "desc": "Hvad binder de tre sammen?"
+          },
+          {
+            "name": "INSIGHT",
+            "desc": "Hvem af dem er ikke bange for Zaptor?"
+          },
+          {
+            "name": "PERCEPTION",
+            "desc": "Hvor slår lynene ned næste gang?"
+          }
+        ],
+        "dmNotes": "OPLÆS — vælg efter Zaptors valg (INDLEDNING læses før teksten, AFSLUTNING efter)\nValg 1 — INDLEDNING: 'Den sidste rune slukkes, og stencirklen bliver fuldstændig stille.'\n          AFSLUTNING: 'Ritualet er stoppet, men Talos har ikke accepteret jeres sejr.'\nValg 2 — INDLEDNING: 'Den sidste rune flammer hvid, og skoven brænder rundt om cirklen.'\n          AFSLUTNING: 'Ritualet er fuldført — og Talos vil se, hvem der stadig står.'\nValg 3 — INDLEDNING: 'Cirklens runer går ud én efter én — de sidste sjæle er brugt.'\n          AFSLUTNING: 'Talos hvisker til Zaptor: Bevis, hvem min rigtige champion er.'\n\nRÅDSREGEL — Stormbåndet\nTre lynstrenge binder Gruklash, Vor'Dak og Gurktusk sammen. Ingen af dem kan dø, medmindre alle tre er på 0 HP ved samme rundes slutning. En boss på 0 HP er 'nede', ikke død. Er ikke alle tre nede ved rundens slutning, rejser de nedlagte sig ved starten af næste runde med 20 % af max HP (Gruklash 30, Gurktusk 34, Vor'Dak 26). Forslag: hver boss kan genopstå højst 2 gange — tredje gang bliver den liggende (undgår en endeløs løkke). Hold regnskab i HP-trackeren.\nVor'Daks udødelighed fra fase 1 gælder ikke længere — Rådsreglen erstatter den.\n\nLYN FRA HIMLEN: Slå d4 ved rundens slutning. På 3-4 rammer et lyn en tilfældig helt: DEX save 15, ellers 1d8 lyn-skade.\n\nMODSTAND: Alle tre har resistance mod lyn og torden (ikke immunitet — Zaptor må ikke blive overflødig). Valg 3: Zaptors skade ignorerer den.\n\nTAKTIK: Gruklash går efter dem i tung rustning (Brutus/Rohgar), Gurktusk lader mod dem, der står alene, Vor'Dak holder afstand og kaster lyn. Lad dem fordele fokus. I valg 3 er Zaptor Vor'Daks personlige mål.\n\nCHECKS (forslag)\nArcana DC 15: Lynstrengene mellem dem betyder, at de først falder, når alle falder.\nInsight DC 14 (valg 3): Vor'Dak forstår ikke, hvordan Zaptors bånd kan være stærkere end hans eget — og det gør ham farlig."
+      }
+    },
+    {
+      "id": "c20",
+      "type": "divider",
+      "data": {
+        "icon": "⚡",
+        "transition": "fade"
+      }
+    },
+    {
+      "id": "c21",
+      "type": "statblock",
+      "data": {
+        "title": "Gruklash Stormcaller (udkast)",
+        "hp": "150",
+        "ac": "17",
+        "speed": "30 ft.",
+        "cr": "8",
+        "str": 21,
+        "dex": 11,
+        "con": 18,
+        "int": 10,
+        "wis": 14,
+        "cha": 14,
+        "traits": "Resistance: lightning, thunder.\nTalos-Bound Warrior: Kan ikke charmes eller frightened.\nStormbåndet: Se Rådsreglen i DM-noterne (genopstår med 20 % HP, medmindre alle tre falder i samme runde).",
+        "attacks": "Multiattack: 2 Stormhammer-angreb.\nStormhammer: +8 to hit, reach 10 ft. 2d8+5 bludgeoning + 1d6 thunder.\nThunder Slam — Recharge 5–6: 15-ft. cone, CON save 15. 4d8 thunder og pushed 10 ft. (halv skade og intet push ved success)."
+      }
+    },
+    {
+      "id": "c22",
+      "type": "divider",
+      "data": {
+        "icon": "⚡",
+        "transition": "fade"
+      }
+    },
+    {
+      "id": "c23",
+      "type": "statblock",
+      "data": {
+        "title": "Vor'Dak Stormvoice — Grand Shaman of Talos (udkast)",
+        "hp": "130",
+        "ac": "15",
+        "speed": "30 ft.",
+        "cr": "9",
+        "str": 12,
+        "dex": 12,
+        "con": 16,
+        "int": 14,
+        "wis": 20,
+        "cha": 16,
+        "traits": "Saving Throws: WIS +9, CON +6. Resistance: lightning, thunder.\nStormbound Immortality (kun fase 1): Kan ikke reduceres under 1 HP, så længe mindst én af de fire indre shamaner lever.\nStormbåndet: Se Rådsreglen i DM-noterne (genopstår med 20 % HP, medmindre alle tre falder i samme runde).",
+        "attacks": "Multiattack: 2 angreb (Bone Staff eller Thunderbolt).\nBone Staff: +9 to hit, 5 ft. 1d8+4 bludgeoning + 2d6 lightning.\nThunderbolt: Ranged spell attack +9, 120 ft. 3d8 lightning.\nChain Lightning — Recharge 5–6: Ét creature inden for 60 ft., derefter op til to targets inden for 20 ft. af det første. DEX save 15, 5d8 lightning, halv ved success.\nCall Storm — Bonus action, Recharge 6: Marker et 10-ft. punkt inden for 60 ft. Ved slutningen af næste runde slår lyn ned: DEX save 15, 3d10 lightning (halv ved success)."
+      }
+    },
+    {
+      "id": "c24",
+      "type": "divider",
+      "data": {
+        "icon": "⚡",
+        "transition": "fade"
+      }
+    },
+    {
+      "id": "c25",
+      "type": "statblock",
+      "data": {
+        "title": "Gurktusk — Talos' Thunder Boar (udkast)",
+        "hp": "170",
+        "ac": "16",
+        "speed": "50 ft.",
+        "cr": "9",
+        "str": 23,
+        "dex": 10,
+        "con": 20,
+        "int": 4,
+        "wis": 12,
+        "cha": 8,
+        "traits": "Resistance: lightning, thunder.\nThunder Charge: Hvis Gurktusk bevæger sig mindst 20 ft. i lige linje mod et target og rammer med Gore i samme tur: +2d6 thunder og STR save 16 eller prone.\nStormbåndet: Se Rådsreglen i DM-noterne (genopstår med 20 % HP, medmindre alle tre falder i samme runde).",
+        "attacks": "Multiattack: Gore + Stomp.\nGore: +9 to hit, 5 ft. 2d10+6 piercing.\nStomp: +9 to hit, 5 ft. 2d6+6 bludgeoning."
+      }
+    },
+    {
+      "id": "c26",
+      "type": "divider",
+      "data": {
+        "icon": "⚡",
+        "transition": "fade"
+      }
+    },
+    {
+      "id": "c27",
+      "type": "hptracker",
+      "data": {
+        "combatants": [
+          {
+            "name": "Gruklash",
+            "max": 150,
+            "cur": 150
+          },
+          {
+            "name": "Gurktusk",
+            "max": 170,
+            "cur": 170
+          },
+          {
+            "name": "Vor'Dak",
+            "max": 130,
+            "cur": 130
+          }
+        ]
+      }
+    }
+  ]
+}

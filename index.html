@@ -179,6 +179,15 @@ body {
   padding: 0.45rem 0.55rem; border-radius: 4px;
 }
 .eform textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+.eform select.sblib-select {
+  width: 100%; background: #1d1609; border: 1px solid #4a3a1a; color: #f2e8c9;
+  font-family: 'IM Fell English', Georgia, serif; font-size: 0.95rem;
+  padding: 0.45rem 0.55rem; border-radius: 4px;
+}
+.eform .sblib-box { border-bottom: 1px dashed #4a3a1a; padding-bottom: 0.8rem; margin-bottom: 0.4rem; }
+.eform .sblib-hint { opacity: .65; font-size: .8rem; margin: .3rem 0 0; }
+.eform .sblib-status { margin-top: .5rem; display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; font-size: .82rem; }
+.eform .sblib-ok { color: #8fbf6a; }
 .eform .row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 .eform .row > div { flex: 1; min-width: 90px; }
 .eform .subitem {
@@ -240,8 +249,10 @@ body {
         <div id="repoActions" style="display:none;">
           <button class="btn" id="btnRepoLoad" style="width:100%; margin-bottom:0.4rem;">📁 Hent fra repo</button>
           <button class="btn primary" id="btnRepoPush" style="width:100%; margin-bottom:0.4rem;">☁ Gem session i repo</button>
+          <button class="btn" id="btnSbSync" style="width:100%; margin-bottom:0.4rem;">🔄 Synk statblocks</button>
           <button class="btn" id="btnClearToken" style="width:100%; font-size:0.62rem; opacity:0.7;">Glem token</button>
         </div>
+        <button class="btn" id="btnSbManage" style="width:100%; margin-top:0.4rem;">📖 Statblock-bibliotek (<span id="sbCount">0</span>)</button>
       </div>
     </aside>
     <div class="canvas-wrap">
@@ -499,6 +510,176 @@ function blockDefaults(type){
    ============================================================ */
 function statblocksIn(session){ return ((session&&session.blocks)||[]).filter(b=>b.type==='statblock'); }
 function sbTitle(sb){ return (((sb.data||{}).title)||'').trim() || 'Modstander'; }
+/* ============================================================
+   STATBLOCK-BIBLIOTEK — fælles på tværs af sessioner og maskiner
+   Ligger lokalt i localStorage og synkroniseres med sessions/statblocks.json
+   i repoet. Nøgle = navn uden antal ("Ghoul × 4" -> "ghoul"), så samme
+   fjende kun findes én gang. Valg i formularen KOPIERER felterne ind i
+   blokken (ingen live-kobling) — en rettelse i dag ændrer ikke en session
+   du allerede har spillet.
+   Synk-regel: pr. fjende vinder den NYESTE ændring (updated). Sletninger
+   gemmes som "gravsten" (deleted:true), så de også synkroniseres.
+   ============================================================ */
+const SBLIB_KEY = 'icespire_statblocks_v1';
+const SBLIB_EPOCH = '2000-01-01T00:00:00.000Z';   // seed fra sessioner: taber altid mod en bevidst gemt version
+const SB_NUM = ['str','dex','con','int','wis','cha'];
+const SB_TXT = ['hp','ac','speed','cr','traits','attacks'];
+let _sbLib = null;
+
+function sbBaseName(t){ return String(t||'').replace(/\s*×\s*\d+\s*$/,'').replace(/\s+x\s*\d+\s*$/i,'').trim(); }
+function sbKey(t){ return sbBaseName(t).replace(/\s+/g,' ').toLowerCase(); }
+function sbIsBlank(d){
+  return !String(d.hp||'').trim() && !String(d.ac||'').trim() && !String(d.traits||'').trim() && !String(d.attacks||'').trim();
+}
+function sbClean(e){
+  const name = sbBaseName(e.name!==undefined ? e.name : e.title);
+  const key = e.key || sbKey(name);
+  if(e.deleted) return { key, name, updated:e.updated||SBLIB_EPOCH, deleted:true };
+  const o = { key, name };
+  SB_TXT.slice(0,4).forEach(k=>{ o[k] = e[k]===undefined||e[k]===null ? '' : e[k]; });
+  SB_NUM.forEach(k=>{ o[k] = e[k]===undefined||e[k]===null||e[k]==='' ? 10 : e[k]; });
+  o.traits = e.traits||''; o.attacks = e.attacks||'';
+  o.source = e.source||''; o.updated = e.updated||SBLIB_EPOCH;
+  return o;
+}
+function sbEntryFromData(d, source, updated){
+  return sbClean(Object.assign({}, d, { name:d.title, source:source||'', updated: updated||new Date().toISOString() }));
+}
+function sbMerge(a, b){
+  const map = new Map();
+  [].concat(a||[], b||[]).forEach(raw=>{
+    const c = sbClean(raw); if(!c.key) return;
+    const ex = map.get(c.key);
+    if(!ex || String(c.updated) > String(ex.updated)) map.set(c.key, c);   // uafgjort: første (lokale) beholdes
+  });
+  return Array.from(map.values()).sort((x,y)=>x.key.localeCompare(y.key,'da'));
+}
+function sbLibStore(list){ try{ localStorage.setItem(SBLIB_KEY, JSON.stringify({version:1, statblocks:list})); }catch(e){ console.warn('statblock-bibliotek kunne ikke gemmes', e); } }
+function sbLib(){
+  if(_sbLib===null){
+    let raw=null; try{ raw = JSON.parse(localStorage.getItem(SBLIB_KEY)||'null'); }catch(e){}
+    if(raw && Array.isArray(raw.statblocks)){ _sbLib = sbMerge(raw.statblocks, []); }
+    else { _sbLib = []; sbLibAddFromSessions(); sbLibStore(_sbLib); }   // første kørsel: seed fra eksisterende sessioner
+  }
+  return _sbLib;
+}
+function sbLibActive(){ return sbLib().filter(x=>!x.deleted); }
+function sbLibFind(key){ return sbLib().find(x=>x.key===key); }
+function sbLibUpdateCount(){ const el=document.getElementById('sbCount'); if(el) el.textContent = sbLibActive().length; }
+function sbSameContent(entry, d){
+  const c = sbEntryFromData(d, '', entry.updated);
+  return JSON.stringify(SB_TXT.concat(SB_NUM,['name']).map(k=>String(c[k]))) === JSON.stringify(SB_TXT.concat(SB_NUM,['name']).map(k=>String(entry[k])));
+}
+function sbLibUpsert(entry){
+  _sbLib = sbMerge([entry], sbLib());          // ny post er nyest -> vinder
+  sbLibStore(_sbLib); sbLibUpdateCount();
+}
+/* Tilføj fjender fra sessioner, som ikke allerede er i biblioteket (heller ikke slettede). */
+function sbLibAddFromSessions(onlySession){
+  const cur = current();
+  const sessions = onlySession ? [onlySession] : [cur].concat(state.sessions.filter(x=>x!==cur));
+  let n = 0;
+  sessions.forEach(sess=>{
+    if(!sess) return;
+    (sess.blocks||[]).forEach(b=>{
+      if(b.type!=='statblock') return;
+      const d = b.data||{};
+      if(sbIsBlank(d)) return;
+      const key = sbKey(d.title); if(!key) return;
+      if(_sbLib.some(x=>x.key===key)) return;
+      _sbLib.push(sbEntryFromData(d, sess.name, SBLIB_EPOCH)); n++;
+    });
+  });
+  if(n){ _sbLib = sbMerge(_sbLib, []); }
+  return n;
+}
+function applyStatblockFromLibrary(targetBlock, key){
+  const e = sbLibFind(key);
+  if(!e || e.deleted) return false;
+  SB_TXT.concat(SB_NUM).forEach(k=>{ targetBlock.data[k] = e[k]; });
+  targetBlock.data.title = e.name;                       // antal (× 4) tilføjes pr. session
+  return true;
+}
+
+/* ---- Synk med sessions/statblocks.json ---- */
+async function sbLibSync(opts){
+  opts = opts || {};
+  if(!ghToken()){ if(!opts.silent) alert('Gem en token først.'); return null; }
+  const path = GH_DIR + '/statblocks.json';
+  try{
+    for(let attempt=0; attempt<2; attempt++){
+      const file = await ghGetFile(path);
+      let remote = [];
+      if(file){
+        let o; try{ o = JSON.parse(file.text); }catch(e){ throw new Error('statblocks.json i repoet er ikke gyldig JSON — rører den ikke'); }
+        remote = Array.isArray(o) ? o : (o.statblocks||[]);
+      }
+      const merged = sbMerge(sbLib(), remote);
+      _sbLib = merged; sbLibStore(merged); sbLibUpdateCount();
+      if(opts.pullOnly) return { pushed:false };
+      if(file && JSON.stringify(sbMerge(remote,[])) === JSON.stringify(merged)){
+        if(!opts.silent) toast('Statblocks er allerede synkroniseret ✓');
+        return { pushed:false };
+      }
+      try{
+        await ghPutFile(path, JSON.stringify({version:1, statblocks:merged}, null, 2),
+          'Opdater statblock-bibliotek', file ? file.sha : null);
+        if(!opts.silent) toast('Statblocks synkroniseret ✓ ('+merged.filter(x=>!x.deleted).length+')');
+        return { pushed:true };
+      }catch(err){
+        if(attempt===0 && /GitHub-fejl (409|422)/.test(err.message)) continue;   // nogen skrev imens: hent igen og flet
+        throw err;
+      }
+    }
+  }catch(err){
+    if(opts.silent) console.warn('Statblock-synk fejlede:', err.message);
+    else alert('Kunne ikke synkronisere statblocks: '+err.message);
+    return null;
+  }
+}
+
+/* ---- Bibliotek-manager (modal) ---- */
+function sbLibOpenManager(){
+  let m = document.getElementById('sbModal'); if(m) m.remove();
+  m = document.createElement('div'); m.id = 'sbModal';
+  m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9998;display:flex;align-items:center;justify-content:center;';
+  const draw = ()=>{
+    const lib = sbLibActive();
+    m.innerHTML = `<div style="background:#1d1609;border:1px solid #6b551f;border-radius:6px;max-width:680px;width:92%;max-height:84vh;display:flex;flex-direction:column;padding:1rem 1.2rem;color:#f2e8c9;font-family:'IM Fell English',Georgia,serif;">
+      <h3 style="margin:0 0 .6rem;font-family:Cinzel,serif;color:#d4a843;font-size:1rem;letter-spacing:.08em;">Statblock-bibliotek (${lib.length})</h3>
+      <div style="overflow:auto;flex:1;border-top:1px solid #4a3a1a;">${
+        lib.length ? lib.map(x=>`<div style="display:flex;gap:.6rem;align-items:center;padding:.35rem .2rem;border-bottom:1px solid #2e2412;">
+          <div style="flex:1;min-width:0;"><div>${esc(x.name)} <span style="opacity:.6;font-size:.8rem;">${x.cr!==''?'CR '+esc(x.cr):''} ${x.hp!==''?'· HP '+esc(x.hp):''}</span></div>
+          <div style="opacity:.5;font-size:.72rem;">${esc(x.source||'')}</div></div>
+          <button class="mini-btn del" data-sbdel="${esc(x.key)}" title="Fjern fra biblioteket (synkroniseres)">🗑</button></div>`).join('')
+        : '<p style="opacity:.6;padding:1rem;">Biblioteket er tomt. Gem en statblock via formularen, eller importér fra dine sessioner.</p>'}</div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem;justify-content:flex-end;">
+        <button class="mini-btn" data-sbimport="1">⬇ Importér manglende fra sessioner</button>
+        <button class="mini-btn" data-sbsyncnow="1">🔄 Synk</button>
+        <button class="mini-btn" data-sbclose="1">Luk</button></div></div>`;
+  };
+  m.addEventListener('click', async e=>{
+    if(e.target===m || e.target.closest('[data-sbclose]')){ m.remove(); return; }
+    const del = e.target.closest('[data-sbdel]');
+    if(del){
+      const e0 = sbLibFind(del.dataset.sbdel);
+      if(e0 && confirm('Fjern "'+e0.name+'" fra biblioteket? (Sessioner der allerede bruger den, påvirkes ikke.)')){
+        sbLibUpsert({ key:e0.key, name:e0.name, deleted:true, updated:new Date().toISOString() });
+        draw(); renderCanvas();
+        if(ghToken()) sbLibSync({silent:true});
+      }
+      return;
+    }
+    if(e.target.closest('[data-sbimport]')){
+      const n = sbLibAddFromSessions(); sbLibStore(_sbLib); sbLibUpdateCount(); draw(); renderCanvas();
+      toast(n ? n+' fjender importeret fra sessioner' : 'Intet nyt at importere');
+      return;
+    }
+    if(e.target.closest('[data-sbsyncnow]')){ await sbLibSync(); draw(); renderCanvas(); return; }
+  });
+  document.body.appendChild(m); draw();
+}
+
 function hpFromStatblock(sb){            // "45 (6d8+12)" -> 45
   const m = String((sb.data||{}).hp||'').match(/\d+/);
   return m ? Math.max(1, parseInt(m[0],10)) : null;
@@ -1151,8 +1332,24 @@ function renderForm(b){
     case 'skills': {
       inner = `<label>Skill-badges (selvstændig blok)</label>${skillRows(d.items,'items')}`; break;
     }
-    case 'statblock':
-      inner = `<label>Titel</label>${f('title',d.title)}
+    case 'statblock': {
+      const lib = sbLibActive();
+      const hit = sbLibFind(sbKey(d.title));
+      let status = '';
+      if(!sbIsBlank(d)){
+        if(hit && !hit.deleted && sbSameContent(hit, d)) status = `<span class="sblib-ok">✓ Findes i biblioteket</span>`;
+        else if(hit && !hit.deleted) status = `<button class="mini-btn" data-sbsave="1">↻ Opdater i biblioteket</button><span style="opacity:.65">afviger fra biblioteksversionen</span>`;
+        else status = `<button class="mini-btn" data-sbsave="1">＋ Gem i biblioteket</button>`;
+      }
+      const libUI = `<div class="sblib-box"><label>Hent fra statblock-bibliotek</label>
+        ${lib.length ? `<select class="sblib-select" data-sblib="1">
+          <option value="">— vælg en fjende du har lavet før —</option>
+          ${lib.map(x=>`<option value="${esc(x.key)}">${esc(x.name)}${x.cr!==''?` (CR ${esc(x.cr)})`:''}${x.source?` — ${esc(x.source)}`:''}</option>`).join('')}
+        </select>
+        <p class="sblib-hint">Kopierer alle felter ind i denne blok (overskriver det der står nu). Ændringer her påvirker ikke biblioteket, før du trykker Gem/Opdater.</p>`
+        : `<p class="sblib-hint">Biblioteket er tomt — gem denne statblock, så kan den genbruges i alle fremtidige sessioner.</p>`}
+        ${status ? `<div class="sblib-status">${status}</div>` : ''}</div>`;
+      inner = `${libUI}<label>Titel</label>${f('title',d.title)}
         <div class="row"><div><label>HP</label>${f('hp',d.hp)}</div><div><label>AC</label>${f('ac',d.ac)}</div>
           <div><label>Speed</label>${f('speed',d.speed)}</div><div><label>CR</label>${f('cr',d.cr)}</div></div>
         <label>Abilities</label>
@@ -1163,6 +1360,7 @@ function renderForm(b){
         </div>
         <label>Traits</label>${ta('traits',d.traits)}
         <label>Attacks</label>${ta('attacks',d.attacks)}`; break;
+    }
     case 'hptracker': {
       const sbs = statblocksIn(current());
       const sbOpts = (sel) => sbs.map(sb=>{
@@ -1250,7 +1448,26 @@ canvas.addEventListener('click', e=>{
     }
     return;
   }
-  if(e.target.closest('[data-done]')){ editingBlock=null; renderCanvas(); return; }
+  const sv = e.target.closest('[data-sbsave]');
+  if(sv){
+    const b = current().blocks.find(x=>x.id===sv.closest('.eform').dataset.id);
+    if(b && b.type==='statblock' && !sbIsBlank(b.data)){
+      sbLibUpsert(sbEntryFromData(b.data, current().name));
+      renderCanvas(); toast('Gemt i statblock-biblioteket ✓');
+      if(ghToken()) sbLibSync({silent:true});
+    }
+    return;
+  }
+  if(e.target.closest('[data-done]')){
+    // Ny fjende, der ikke findes i biblioteket (heller ikke slettet) -> tilføj automatisk.
+    const fb = e.target.closest('.eform');
+    const b = fb && current().blocks.find(x=>x.id===fb.dataset.id);
+    if(b && b.type==='statblock' && !sbIsBlank(b.data) && sbKey(b.data.title) && !sbLibFind(sbKey(b.data.title))){
+      sbLibUpsert(sbEntryFromData(b.data, current().name));
+      toast('Tilføjet til statblock-biblioteket');
+    }
+    editingBlock=null; renderCanvas(); return;
+  }
   const gadd = e.target.closest('[data-groupadd]');
   if(gadd){
     const b = current().blocks.find(x=>x.id===gadd.closest('.eform').dataset.id);
@@ -1308,6 +1525,15 @@ canvas.addEventListener('input', e=>{
 canvas.addEventListener('change', e=>{
   const t = e.target;
   const gform = t.closest('.eform');
+  if(t.dataset.sblib && gform){
+    const b = current().blocks.find(x=>x.id===gform.dataset.id);
+    if(b && t.value && applyStatblockFromLibrary(b, t.value)){
+      syncLinkedTrackers(current(), b.id);
+      save(); renderCanvas(); pushToPresent();
+      toast('Statblock hentet — tilpas antal i titlen hvis nødvendigt');
+    }
+    return;
+  }
   if(t.dataset.group && gform){
     const b = current().blocks.find(x=>x.id===gform.dataset.id);
     const g = b && (b.data.groups||[])[Number(t.dataset.idx)];
@@ -1852,6 +2078,8 @@ async function repoPushCurrent(){
     index.sort((a,b)=>a.name.localeCompare(b.name,'da'));
     await ghPutFile(`${GH_DIR}/index.json`, JSON.stringify(index,null,2), 'Opdater session-indeks', indexSha);
     toast('Gemt i repo ✓');
+    // Tag nye fjender fra den gemte session med i biblioteket og synk det (fejl her stopper ikke session-gem)
+    try{ sbLib(); if(sbLibAddFromSessions(s)){ sbLibStore(_sbLib); sbLibUpdateCount(); } await sbLibSync({silent:true}); }catch(e2){ console.warn(e2); }
   }catch(err){ alert('Kunne ikke gemme i repo: '+err.message); }
   finally{ btn.textContent=old; btn.disabled=false; }
 }
@@ -1896,6 +2124,8 @@ document.getElementById('btnClearToken').onclick=()=>{
 };
 document.getElementById('btnRepoPush').onclick=repoPushCurrent;
 document.getElementById('btnRepoLoad').onclick=repoLoadList;
+document.getElementById('btnSbSync').onclick=()=>sbLibSync();
+document.getElementById('btnSbManage').onclick=sbLibOpenManager;
 reflectTokenState();
 
 document.getElementById('btnImport').onclick = ()=> document.getElementById('fileImport').click();
@@ -2133,9 +2363,11 @@ document.getElementById('btnExportHtml').onclick = ()=>{
   document.getElementById('themeSelect').innerHTML = Object.keys(THEMES).map(k=>`<option value="${k}">${THEMES[k].label}</option>`).join('');
   await loadState();
   document.getElementById('chkEffects').checked = !!state.effects;
+  sbLib(); sbLibUpdateCount();
   renderLibrary();
   renderCanvas();
   updateMeter();
+  if(ghToken()) sbLibSync({silent:true, pullOnly:true});   // hent nyeste bibliotek i baggrunden
 })();
 </script>
 </body>
