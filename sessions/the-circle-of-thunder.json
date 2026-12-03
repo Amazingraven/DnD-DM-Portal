@@ -44,7 +44,7 @@
             "desc": "Genkend Talos' tegn i stenene"
           }
         ],
-        "dmNotes": "OVERBLIK\nForløb: 1) Fase 1 — Ritualet (kapløb mod uret) → 2) Zaptors Valg → 3) Rådskampen (Gruklash, Vor'Dak, Gurktusk). Fase 1 og Rådskampen kører uanset Zaptors valg; valget ændrer kun, hvordan de føles.\nGrundregel: Ritualet kulminerer altid, mens heltene er her — de kan hverken komme for sent eller for tidligt.\n§0-filter: Cirklens lokation er kun Zaptors viden. Lad ikke teksten forklare, hvordan stedet blev fundet.\n\nTJEK FØR START\n• Er Brandon/Falcon med? Heart of Thunder reagerer synligt her — så afsløres løgnen om, at den er destrueret (§28 pkt. 9).\n• Er Elyra, Tolbin og Garaele med? De kan hjælpe med fangerne.\n\nSTATBLOCKS: Alle fem er UDKAST med tal, jeg har kalibreret. Erstat dem med dine egne (Gruklash, Vor'Dak, skjold-orker) via 'Hent fra statblock-bibliotek' i blokken.\n\nBALANCE (grov, partyprofil fra august, 6 × level 5): party sustained ≈ 125/runde, nova op mod 200+. Fase 1 ≈ 380 HP fjender, Rådskamp ≈ 450 HP. Rådskampens forventede output ≈ 70/runde mod partyets ≈ 235 samlede HP — Zaptor (AC 12, 33 HP) og Fizzle (AC 11, 32 HP) er de svage led. Føles det for hårdt: fjern Chain Lightning eller sænk bosserne ~20 HP hver.\n\nCHECKS (forslag)\nPerception DC 12: Der er flere bure langs stenene end vagter.\nArcana DC 14: Stormen følger Zaptors puls — Heart er ikke en tilskuer.\nSurvival DC 12: Den sikreste vej op går i læ bag de store sten."
+        "dmNotes": "OVERBLIK\nForløb: 1) Fase 1 — Ritualet (kapløb mod uret) → 2) Zaptors Valg → 3) Rådskampen (Gruklash, Vor'Dak, Gurktusk). Fase 1 og Rådskampen kører uanset Zaptors valg; valget ændrer kun, hvordan de føles.\nGrundregel: Ritualet kulminerer altid, mens heltene er her — de kan hverken komme for sent eller for tidligt.\n§0-filter: Cirklens lokation er kun Zaptors viden. Lad ikke teksten forklare, hvordan stedet blev fundet.\n\nTJEK FØR START\n• Er Brandon/Falcon med? Heart of Thunder reagerer synligt her — så afsløres løgnen om, at den er destrueret (§28 pkt. 9).\n• Er Elyra, Tolbin og Garaele med? De kan hjælpe med fangerne.\n\nSTATBLOCKS: Anchorite of Talos er bogens statblock (Dragon of Icespire Peak). Orc Warrior, Gruklash, Vor'Dak og Gurktusk er UDKAST med tal, jeg har kalibreret — erstat dem med dine egne via 'Hent fra statblock-bibliotek' i blokken.\n\nBALANCE (grov, partyprofil fra august, 6 × level 5): party sustained ≈ 125/runde, nova op mod 200+. Fase 1 ≈ 830 HP fjender (4 Anchorites + 8 Orc Warriors), men partyet behøver ikke dræbe dem alle — uret og Zaptors valg afslutter fasen. Orkerne giver ≈ 55-100 skade/runde ved fuldt fremmøde; Anchorites er ikke aktive samtidig. Rådskamp ≈ 450 HP. Rådskampens forventede output ≈ 70/runde mod partyets ≈ 235 samlede HP — Zaptor (AC 12, 33 HP) og Fizzle (AC 11, 32 HP) er de svage led. Føles det for hårdt: fjern Chain Lightning eller sænk bosserne ~20 HP hver.\n\nCHECKS (forslag)\nPerception DC 12: Der er flere bure langs stenene end vagter.\nArcana DC 14: Stormen følger Zaptors puls — Heart er ikke en tilskuer.\nSurvival DC 12: Den sikreste vej op går i læ bag de store sten."
       }
     },
     {
@@ -87,7 +87,7 @@
             "desc": "Bryd gennem orkernes skjoldmur"
           }
         ],
-        "dmNotes": "FASE 1 — RITUALET (kapløb mod uret)\n\nOPSTILLING: Fire shamaner i den indre cirkel kanaliserer ind i Vor'Dak i centrum ved alteret. 4 skjold-orker vogter kredsen fra start; fangerne sidder i bure langs stenene.\n\nRITUAL-URET (forslag): 4 pulser. +1 pulse ved slutningen af hver runde. Hver dræbt shaman = −1 pulse (min. 0). Når uret når 4, tvinger Heart Zaptors Valg.\n\nLYN FRA HIMLEN: Ved rundens slutning slås d4. På 4 rammer et lyn en tilfældig helt: DEX save 15, ellers 1d8 lyn-skade.\n\nFORSTÆRKNINGER (forslag): +2 skjold-orker pr. runde fra runde 2, op til 8 i alt — de kommer løbende ind mellem stenene.\n\nSHAMANERNE: Kanaliserer som default (bruger deres action på ritualet). Er en fjende inden for 10 ft., eller har shamanen taget skade, angriber den i stedet. Orkerne er skærmen — heltene skal igennem eller udenom.\n\nVOR'DAK I FASE 1: Kan ikke reduceres under 1 HP, så længe mindst én af de fire indre shamaner lever (Stormbound Immortality). Han kanaliserer og er ikke aktiv i kamp før Rådskampen.\n\nFANGERNE: Bure med DC 13 (Thieves' Tools eller Athletics), én action pr. bur. Befriede fanger flygter mod skovbrynet. Ved valg 1 sprænges burene automatisk.\n\nSLUT PÅ FASE 1: Når Zaptor når alteret/Vor'Dak, ELLER når uret rammer 4 — det der sker først — kommer Zaptors Valg. Er alle fire shamaner dræbt før det, er ritualet brudt, og valget tilbydes alligevel: Heart reagerer på, at Talos nægter at tabe."
+        "dmNotes": "FASE 1 — RITUALET (kapløb mod uret)\n\nOPSTILLING: Fire shamaner i den indre cirkel kanaliserer ind i Vor'Dak i centrum ved alteret. 4 Orc Warriors vogter kredsen fra start; fangerne sidder i bure langs stenene.\n\nRITUAL-URET (forslag): 4 pulser. +1 pulse ved slutningen af hver runde. Hver dræbt shaman = −1 pulse (min. 0). Når uret når 4, tvinger Heart Zaptors Valg.\n\nLYN FRA HIMLEN: Ved rundens slutning slås d4. På 4 rammer et lyn en tilfældig helt: DEX save 15, ellers 1d8 lyn-skade.\n\nFORSTÆRKNINGER (forslag): +2 Orc Warriors pr. runde fra runde 2, op til 8 i alt — de kommer løbende ind mellem stenene. Bliver runde 3-4 for tunge, så skift til +1 pr. runde.\n\nANCHORITES (de fire shamaner): De arbejder sammen med Vor'Dak på ritualet og kæmper ikke, før de bliver forstyrret — et angreb, en skubning eller en grapple bryder kanaliseringen, og de kæmper fra deres næste tur. Dermed er de ikke aktive alle fire på én gang, medmindre heltene selv vækker dem. Revivify bruges ikke (deres slots er bundet til ritualet). Mens en Anchorite kanaliserer, holder den Vor'Dak udødelig. Orkerne er skærmen — heltene skal igennem eller udenom.\n\nVOR'DAK I FASE 1: Kan ikke reduceres under 1 HP, så længe mindst én af de fire indre shamaner lever (Stormbound Immortality). Han kanaliserer og er ikke aktiv i kamp før Rådskampen.\n\nFANGERNE: Bure med DC 13 (Thieves' Tools eller Athletics), én action pr. bur. Befriede fanger flygter mod skovbrynet. Ved valg 1 sprænges burene automatisk.\n\nSLUT PÅ FASE 1: Når Zaptor når alteret/Vor'Dak, ELLER når uret rammer 4 — det der sker først — kommer Zaptors Valg. Er alle fire shamaner dræbt før det, er ritualet brudt, og valget tilbydes alligevel: Heart reagerer på, at Talos nægter at tabe."
       }
     },
     {
@@ -102,19 +102,19 @@
       "id": "c8",
       "type": "statblock",
       "data": {
-        "title": "Talos Shaman",
-        "hp": "40",
+        "title": "Anchorite of Talos × 4",
+        "hp": "58",
         "ac": "13",
         "speed": "30 ft.",
         "cr": "3",
-        "str": 10,
-        "dex": 12,
+        "str": 16,
+        "dex": 13,
         "con": 14,
-        "int": 12,
-        "wis": 16,
-        "cha": 14,
-        "traits": "Resistance: lightning, thunder.\nRitual Channel: Kanaliserer som default (bruger sin action på ritualet). Er en fjende inden for 10 ft., eller har shamanen taget skade, angriber den i stedet.\nDeath Surge: Når shamanen dør, tager creatures inden for 10 ft. 2d6 lightning (DEX save 13: halv).",
-        "attacks": "Storm Lash: Ranged spell attack +5, 60 ft. 2d8 lightning.\nThunderclap — 1/encounter: Creatures inden for 10 ft., CON save 13. Failure: 2d8 thunder og skubbet 10 ft. Success: halv skade, intet skub."
+        "int": 9,
+        "wis": 15,
+        "cha": 12,
+        "traits": "Skills: Nature +1, Stealth +3, Survival +4. Senses: darkvision 60 ft., passive Perception 12. Languages: Common, Orc.\nInnate Spellcasting: Wisdom (spell save DC 12), ingen material components. 1/day hver: augury, bless, lightning bolt (8d6), revivify. 3/day: thunderwave (2d8).\nShapechanger: Kan bruge sin action til at polymorphe til en boar eller tilbage til humanoid form. Statistik er den samme i begge former; udstyr transformeres ikke. Vender tilbage til sand form, hvis den dør.\nRitual Channel (homebrew): Kanaliserer ind i Vor'Dak og kæmper ikke, før den bliver forstyrret (angrebet, skubbet eller grappled) — derefter kæmper den fra sin næste tur. Revivify bruges ikke i dette encounter.",
+        "attacks": "Clawed Gauntlet (kun humanoid form): +5 to hit, reach 5 ft. 5 (1d4+3) slashing.\nTusk (kun boar form): +5 to hit, reach 5 ft. 6 (1d6+3) slashing."
       }
     },
     {
@@ -131,24 +131,24 @@
       "data": {
         "combatants": [
           {
-            "name": "Shaman #1",
-            "max": 40,
-            "cur": 40
+            "name": "Anchorite #1",
+            "max": 58,
+            "cur": 58
           },
           {
-            "name": "Shaman #2",
-            "max": 40,
-            "cur": 40
+            "name": "Anchorite #2",
+            "max": 58,
+            "cur": 58
           },
           {
-            "name": "Shaman #3",
-            "max": 40,
-            "cur": 40
+            "name": "Anchorite #3",
+            "max": 58,
+            "cur": 58
           },
           {
-            "name": "Shaman #4",
-            "max": 40,
-            "cur": 40
+            "name": "Anchorite #4",
+            "max": 58,
+            "cur": 58
           }
         ]
       }
@@ -165,19 +165,19 @@
       "id": "c12",
       "type": "statblock",
       "data": {
-        "title": "Thunderhead Shieldbearer × 8 (udkast)",
-        "hp": "28",
-        "ac": "15",
+        "title": "Thunderhead Orc Warrior × 8",
+        "hp": "75",
+        "ac": "16",
         "speed": "30 ft.",
-        "cr": "1",
-        "str": 16,
+        "cr": "3",
+        "str": 18,
         "dex": 12,
         "con": 16,
-        "int": 7,
+        "int": 8,
         "wis": 11,
         "cha": 10,
-        "traits": "Aggressive: Bonus action: bevæg dig op til din speed mod en fjende, du kan se.\nShield Wall: +2 AC mod ranged attacks, så længe den står inden for 5 ft. af en anden Shieldbearer.",
-        "attacks": "Battleaxe: +5 to hit, 5 ft. 1d8+3 slashing.\nJavelin: +5 to hit, 30/120 ft. 1d6+3 piercing."
+        "traits": "Senses: darkvision 60 ft. Languages: Common, Orc.\nAggressive: Bonus action: bevæg dig op til din speed mod en fjende, du kan se.\nRelentless Endurance (1/dag): Reduceres den til 0 HP uden at blive dræbt på stedet, falder den til 1 HP i stedet.\nShield Wall: +2 AC mod ranged attacks, når den står inden for 5 ft. af en anden Warrior.",
+        "attacks": "Multiattack: 2 Battleaxe-angreb.\nBattleaxe: +6 to hit, reach 5 ft. 1d8+4 slashing. Første træf pr. tur: +1d6 lightning (Talos-berørt).\nJavelin: +6 to hit, 30/120 ft. 1d6+4 piercing."
       }
     },
     {
@@ -195,43 +195,43 @@
         "combatants": [
           {
             "name": "Orc #1",
-            "max": 28,
-            "cur": 28
+            "max": 75,
+            "cur": 75
           },
           {
             "name": "Orc #2",
-            "max": 28,
-            "cur": 28
+            "max": 75,
+            "cur": 75
           },
           {
             "name": "Orc #3",
-            "max": 28,
-            "cur": 28
+            "max": 75,
+            "cur": 75
           },
           {
             "name": "Orc #4",
-            "max": 28,
-            "cur": 28
+            "max": 75,
+            "cur": 75
           },
           {
             "name": "Orc #5",
-            "max": 28,
-            "cur": 28
+            "max": 75,
+            "cur": 75
           },
           {
             "name": "Orc #6",
-            "max": 28,
-            "cur": 28
+            "max": 75,
+            "cur": 75
           },
           {
             "name": "Orc #7",
-            "max": 28,
-            "cur": 28
+            "max": 75,
+            "cur": 75
           },
           {
             "name": "Orc #8",
-            "max": 28,
-            "cur": 28
+            "max": 75,
+            "cur": 75
           }
         ]
       }

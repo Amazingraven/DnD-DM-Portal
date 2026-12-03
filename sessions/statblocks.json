@@ -20,6 +20,24 @@
       "updated": "2026-10-20T00:00:00.000Z"
     },
     {
+      "key": "anchorite of talos",
+      "name": "Anchorite of Talos",
+      "hp": "58",
+      "ac": "13",
+      "speed": "30 ft.",
+      "cr": "3",
+      "str": 16,
+      "dex": 13,
+      "con": 14,
+      "int": 9,
+      "wis": 15,
+      "cha": 12,
+      "traits": "Skills: Nature +1, Stealth +3, Survival +4. Senses: darkvision 60 ft., passive Perception 12. Languages: Common, Orc.\nInnate Spellcasting: Wisdom (spell save DC 12), ingen material components. 1/day hver: augury, bless, lightning bolt (8d6), revivify. 3/day: thunderwave (2d8).\nShapechanger: Kan bruge sin action til at polymorphe til en boar eller tilbage til humanoid form. Statistik er den samme i begge former; udstyr transformeres ikke. Vender tilbage til sand form, hvis den dør.\nRitual Channel (homebrew): Kanaliserer ind i Vor'Dak og kæmper ikke, før den bliver forstyrret (angrebet, skubbet eller grappled) — derefter kæmper den fra sin næste tur. Revivify bruges ikke i dette encounter.",
+      "attacks": "Clawed Gauntlet (kun humanoid form): +5 to hit, reach 5 ft. 5 (1d4+3) slashing.\nTusk (kun boar form): +5 to hit, reach 5 ft. 6 (1d6+3) slashing.",
+      "source": "The Circle of Thunder",
+      "updated": "2026-12-03T11:32:54.000Z"
+    },
+    {
       "key": "animated strap",
       "name": "Animated Strap",
       "hp": "18",
@@ -310,20 +328,8 @@
     {
       "key": "talos shaman",
       "name": "Talos Shaman",
-      "hp": "40",
-      "ac": "13",
-      "speed": "30 ft.",
-      "cr": "3",
-      "str": 10,
-      "dex": 12,
-      "con": 14,
-      "int": 12,
-      "wis": 16,
-      "cha": 14,
-      "traits": "Resistance: lightning, thunder.\nRitual Channel: Kanaliserer som default (bruger sin action på ritualet). Er en fjende inden for 10 ft., eller har shamanen taget skade, angriber den i stedet.\nDeath Surge: Når shamanen dør, tager creatures inden for 10 ft. 2d6 lightning (DEX save 13: halv).",
-      "attacks": "Storm Lash: Ranged spell attack +5, 60 ft. 2d8 lightning.\nThunderclap — 1/encounter: Creatures inden for 10 ft., CON save 13. Failure: 2d8 thunder og skubbet 10 ft. Success: halv skade, intet skub.",
-      "source": "The Circle of Thunder",
-      "updated": "2000-01-01T00:00:00.000Z"
+      "updated": "2026-12-03T11:32:54.000Z",
+      "deleted": true
     },
     {
       "key": "the breaker — captive barbarian",
@@ -434,22 +440,28 @@
       "updated": "2026-08-23T00:00:00.000Z"
     },
     {
-      "key": "thunderhead shieldbearer × 8 (udkast)",
-      "name": "Thunderhead Shieldbearer × 8 (udkast)",
-      "hp": "28",
-      "ac": "15",
+      "key": "thunderhead orc warrior",
+      "name": "Thunderhead Orc Warrior",
+      "hp": "75",
+      "ac": "16",
       "speed": "30 ft.",
-      "cr": "1",
-      "str": 16,
+      "cr": "3",
+      "str": 18,
       "dex": 12,
       "con": 16,
-      "int": 7,
+      "int": 8,
       "wis": 11,
       "cha": 10,
-      "traits": "Aggressive: Bonus action: bevæg dig op til din speed mod en fjende, du kan se.\nShield Wall: +2 AC mod ranged attacks, så længe den står inden for 5 ft. af en anden Shieldbearer.",
-      "attacks": "Battleaxe: +5 to hit, 5 ft. 1d8+3 slashing.\nJavelin: +5 to hit, 30/120 ft. 1d6+3 piercing.",
+      "traits": "Senses: darkvision 60 ft. Languages: Common, Orc.\nAggressive: Bonus action: bevæg dig op til din speed mod en fjende, du kan se.\nRelentless Endurance (1/dag): Reduceres den til 0 HP uden at blive dræbt på stedet, falder den til 1 HP i stedet.\nShield Wall: +2 AC mod ranged attacks, når den står inden for 5 ft. af en anden Warrior.",
+      "attacks": "Multiattack: 2 Battleaxe-angreb.\nBattleaxe: +6 to hit, reach 5 ft. 1d8+4 slashing. Første træf pr. tur: +1d6 lightning (Talos-berørt).\nJavelin: +6 to hit, 30/120 ft. 1d6+4 piercing.",
       "source": "The Circle of Thunder",
-      "updated": "2000-01-01T00:00:00.000Z"
+      "updated": "2026-12-03T11:32:54.000Z"
+    },
+    {
+      "key": "thunderhead shieldbearer × 8 (udkast)",
+      "name": "Thunderhead Shieldbearer × 8 (udkast)",
+      "updated": "2026-12-03T11:32:54.000Z",
+      "deleted": true
     },
     {
       "key": "varkhul iceblood — warchief",
