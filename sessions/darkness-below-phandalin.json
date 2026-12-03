@@ -377,7 +377,7 @@
       "data": {
         "title": "Aelrindel Vaeruth — The Last Dragon Hunter",
         "hp": "350",
-        "ac": "19",
+        "ac": "18",
         "speed": "40 ft.",
         "cr": "8",
         "str": "20",
@@ -386,8 +386,8 @@
         "int": "18",
         "wis": "17",
         "cha": "14",
-        "traits": "Legendary Resistens: 2\nResistens: nekrotisk skade, ikke-magiske våben.\nImmun: charmed, frightened, exhaustion, poisoned.\nLegendary Actions (3 per runde): Rider's Step (flyt uden opportunity attacks) · Lance Strike · Death Cry (koster 2 actions: 30 ft., WIS Save DC 15 eller frightened).",
-        "attacks": "Multiattack x 2\nDragonhunter Lance: +8 to hit, reach 10 ft., 2d8+4 stik + 2d8 nekrotisk.\nSpectral Charge: bevæger sig optil 20 ft. i en lige linje i et angreb (flytter ham over kløfter og kan ramme flere spillere samtidig): +3d8 skade og STR Save DC 15 eller prone."
+        "traits": "Legendary Resistens: 2\nResistens: nekrotisk skade, ikke-magiske våben.\nImmun: charmed, frightened, exhaustion, poisoned.\nWeakness to light: Radiant skade er fordoblet \nLegendary Actions (3 per runde): \nRider's Step (flyt uden opportunity attacks) \nLance Strike \nDeath Cry (koster 2 actions: 30 ft., WIS Save DC 15 eller frightened).",
+        "attacks": "Multiattack x 2\nLance Strike: +8 to hit, reach 10 ft., 2d8+4 piercing & 2d8 + 4 nekrotisk.\nSpectral Charge: bevæger sig optil 20 ft. i en lige linje i et angreb (flytter ham over kløfter og kan ramme flere spillere samtidig): +3d8 piercing og STR Save DC 15 eller prone."
       }
     },
     {
@@ -421,14 +421,34 @@
       }
     },
     {
-      "id": "3r2eu68",
+      "id": "cjdbmo1",
       "type": "hptracker",
       "data": {
         "combatants": [
           {
-            "name": "Nharessyth",
-            "max": "280",
-            "cur": "280"
+            "name": "Aelrindel (Green)",
+            "max": "55",
+            "cur": "55"
+          },
+          {
+            "name": "Aelrindel (Red)",
+            "max": "55",
+            "cur": "55"
+          },
+          {
+            "name": "Aelrindel (White)",
+            "max": "55",
+            "cur": "55"
+          },
+          {
+            "name": "Aelrindel (Black)",
+            "max": "55",
+            "cur": "55"
+          },
+          {
+            "name": "Aelrindel (Blue)",
+            "max": "55",
+            "cur": "55"
           }
         ],
         "groups": []
@@ -449,7 +469,8 @@
         "heading": "Aftermath",
         "text": "Krypten er stille nu. Faklerne er gået ud, ingen hvisken eller følelsen af det overnaturliges tilstedeværelse, som om krypten endelig er lagt til hvile for første gang i århundreder.\n\nEn helt, der aldrig kunne give slip — og en drage, der ventede på lov til at sørge.\n\nHvad tager I med jer op i lyset: en sejr, sjælefred, våben eller noget mere spirituelt?",
         "dmNotes": "DETTE ER SESSIONENS KERNE-VALG. Lad det stå åbent og lad bordet mærke det.\n\nHold sidesporet kort og mytisk — ikke en stor dungeon. Spilrytme: descent → dragemøde → lille undead-encounter → hazard-bro → lore-rum → harness-encounter → boss/redemption.\n\nUDFALD:\n• Redemption: loot som arv, Nharessyth får fred, tonen er varm trods sorg.\n• Drab: loot som gravgods, Nharessyth bliver fri men ikke hel, tonen er kold.\n\nSAMLET XP: ≈10.900 XP rå hen over hele krypten (Hall of Names ≈1800 + Broken Saddle ≈300 + bosskampen ≈8800). Bosskampen dominerer — de to små encounters er tempo og stemning, ikke XP-motoren.\n\nDette udstyr er heltenes anti-drage-forberedelse før Cryovain — men pointen er valget, ikke loot'et."
-      }
+      },
+      "pinned": true
     }
   ]
 }
