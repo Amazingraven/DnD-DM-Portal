@@ -164,6 +164,24 @@
       "updated": "2026-08-23T00:00:00.000Z"
     },
     {
+      "key": "gortusk — talos' thunder boar",
+      "name": "Gortusk — Talos' Thunder Boar",
+      "hp": "170",
+      "ac": "16",
+      "speed": "50 ft.",
+      "cr": "9",
+      "str": 23,
+      "dex": 10,
+      "con": 20,
+      "int": 4,
+      "wis": 12,
+      "cha": 8,
+      "traits": "Resistance: lightning, thunder.\nThunder Charge: Hvis Gorktusk bevæger sig mindst 20 ft. i lige linje mod et target og rammer med Gore i samme tur: +2d6 thunder og STR save 16 eller prone.\nStormbåndet: Se Rådsreglen i DM-noterne (genopstår med 20 % HP, medmindre alle tre falder i samme runde).",
+      "attacks": "Multiattack: Gore + Stomp.\nGore: +9 to hit, 5 ft. 2d10+6 piercing.\nStomp: +9 to hit, 5 ft. 2d6+6 bludgeoning.",
+      "source": "The Circle of Thunder",
+      "updated": "2026-12-04T12:20:25.008Z"
+    },
+    {
       "key": "gravebound sentinel",
       "name": "Gravebound Sentinel",
       "hp": "32",
@@ -198,6 +216,24 @@
       "attacks": "Multiattack x 2\nSpirit Blade: +5 to hit, 2d6+3 nekrotisk skade.",
       "source": "Darkness Below Phandalin",
       "updated": "2026-10-20T00:00:00.000Z"
+    },
+    {
+      "key": "gruklash stormcaller",
+      "name": "Gruklash Stormcaller",
+      "hp": "150",
+      "ac": "17",
+      "speed": "30 ft.",
+      "cr": "8",
+      "str": 21,
+      "dex": 11,
+      "con": 18,
+      "int": 10,
+      "wis": 14,
+      "cha": 14,
+      "traits": "Resistance: lightning, thunder.\nTalos-Bound Warrior: Kan ikke charmes eller frightened.\nStormbåndet: Se Rådsreglen i DM-noterne (genopstår med 20 % HP, medmindre alle tre falder i samme runde).",
+      "attacks": "Multiattack: 2 Stormhammer-angreb.\nStormhammer: +8 to hit, reach 10 ft. 2d8+5 bludgeoning + 1d6 thunder.\nThunder Slam — Recharge 5–6: 15-ft. circle, CON save 15. 4d8 thunder og pushed 10 ft. (halv skade og intet push ved success).",
+      "source": "The Circle of Thunder",
+      "updated": "2026-12-04T12:18:33.115Z"
     },
     {
       "key": "gruklash stormcaller (udkast)",
@@ -480,6 +516,24 @@
       "attacks": "Multiattack: Tre attacks med Icespire Axe.\nIcespire Axe: +8 to hit. Hit: 11 (1d12+5) slashing.\nDriving Blow: Én gang per tur kan et ramt target lave DC 15 STR Save eller blive pushed 10 ft.\nWarchief's Command — Bonus Action: En ork inden for 30 ft. må bevæge sig op til half speed eller lave ét weapon attack.",
       "source": "Court of the Icespire Horde",
       "updated": "2026-08-23T00:00:00.000Z"
+    },
+    {
+      "key": "vor'dak stormvoice — grand shaman of talos",
+      "name": "Vor'Dak Stormvoice — Grand Shaman of Talos",
+      "hp": "130",
+      "ac": "15",
+      "speed": "30 ft.",
+      "cr": "9",
+      "str": 12,
+      "dex": 12,
+      "con": 16,
+      "int": 14,
+      "wis": 20,
+      "cha": 16,
+      "traits": "Saving Throws: WIS +9, CON +6. Resistance: lightning, thunder.\nStormbound Immortality (kun fase 1): Kan ikke reduceres under 1 HP, så længe mindst én af de fire indre shamaner lever.\nStormbåndet: Se Rådsreglen i DM-noterne (genopstår med 20 % HP, medmindre alle tre falder i samme runde).",
+      "attacks": "Multiattack: 2 angreb (Bone Staff eller Thunderbolt).\nBone Staff: +9 to hit, 5 ft. 1d8+4 bludgeoning + 2d6 lightning.\nThunderbolt: Ranged spell attack +9, 120 ft. 3d8 lightning.\nChain Lightning — Recharge 5–6: Ét creature inden for 60 ft., derefter op til to targets inden for 20 ft. af det første. DEX save 15, 5d8 lightning, halv ved success.",
+      "source": "The Circle of Thunder",
+      "updated": "2026-12-04T12:19:23.889Z"
     },
     {
       "key": "vor'dak stormvoice — grand shaman of talos (udkast)",
